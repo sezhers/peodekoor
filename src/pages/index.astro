@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import PartyScene from '../components/PartyScene.astro';
+
+const events = [
+  { name: 'Pulm', text: 'Tseremooniaala, pruutpaari laud ja külaliste lauad ühes stiilis. Kõige rohkem tööd teevad lilled, küünlad ja tekstiil.' },
+  { name: 'Juubel ja sünnipäev', text: 'Peolaud ja üks meeldejääv taust, mille ees pilti teha. Värvid ja teema valitakse peokangelase järgi.' },
+  { name: 'Firmapidu', text: 'Lava, baarilauad ja istumisnurgad, kus on mugav vestelda. Ettevõtte värvid sobivad pigem detailidesse.' },
+  { name: 'Konverents ja seminar', text: 'Selge lava, viidad ja korralik ooteala. Dekoor on tagasihoidlik ega vii tähelepanu esinejalt ära.' },
+];
+---
+
+<Base
+  title="Mis on peodekoor? Peo kujundamise osad | Peodekoor.ee"
+  description="Peodekoor on peo visuaalne tervik: mööbel, laua- ja lavadeko, fotosein, tekstiil, valgus ja lilled. Vaata, millest see koosneb ja millal tasub inventar rentida."
+>
+  <header class="hero">
+    <nav aria-label="Põhimenüü">
+      <a class="logo" href="/">Peodekoor<span>.ee</span></a>
+      <a href="#osad">Osad</a>
+      <a href="#sundmused">Sündmused</a>
+      <a href="#rent">Rent või ost</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Mis on peodekoor?</h1>
+        <p class="lead">Peodekoor on kõik, mis annab ruumile peo ilme: mööbel, kaetud laud, taustad, tekstiil, valgus, lilled ja väikesed detailid. Hea dekoor seob need üheks tervikuks ja sobib nii sündmuse kui ka ruumiga.</p>
+        <p class="actions"><a class="button" href="#osad">Vaata, millest see koosneb</a></p>
+      </div>
+      <PartyScene />
+    </div>
+  </header>
+
+  <main>
+    <section id="osad" class="band">
+      <h2>Millest peodekoor koosneb</h2>
+      <div class="kinds">
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#6b1236">
+            <use href="#candle" transform="translate(52 122) scale(.6)" /><use href="#candle" transform="translate(188 122) scale(.6)" />
+            <use href="#flowers" transform="translate(120 122) scale(.78)" />
+            <path d="M0 122h240v28H0z" fill="#fff" />
+          </svg>
+          <h3>Lauadeko</h3>
+          <p>Laua kujundus: laudlinad, nõud, pokaalid, servjetid, küünlad, lilleseaded ja lauanumbrid.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#ff7a45">
+            <path d="M34 0h172v112H34z" fill="#3a0d22" />
+            <path d="M34 0h40q4 60-22 112H34zM206 0h-40q-4 60 22 112h18z" fill="#a3264f" />
+            <path d="M120 0 78 112h84z" fill="#ffd36b" opacity=".55" />
+            <path d="M104 72h32l5 40H99z" fill="#fff" />
+            <path d="M14 112h212v16H14z" fill="#ffd9c7" /><path d="M0 128h240v22H0z" fill="#d9561f" />
+          </svg>
+          <h3>Lavadeko</h3>
+          <p>Lava ja selle ümbruse ilme: taustaseinad, kaared, lavaääre kaunistused ja valgustus.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#ffd9c7">
+            <path d="M66 136V72a54 54 0 0 1 108 0v64z" fill="#a3264f" />
+            <use href="#balloon" color="#ffffff" transform="translate(68 62) scale(.42)" /><use href="#balloon" color="#ff7a45" transform="translate(84 34) scale(.36)" />
+            <use href="#balloon" color="#f3a6a6" transform="translate(62 92) scale(.34)" /><use href="#balloon" color="#ffb37a" transform="translate(110 20) scale(.27)" />
+            <use href="#balloon" color="#ff7a45" transform="translate(70 118) scale(.32)" />
+            <path d="M0 136h240v14H0z" fill="#f3a6a6" />
+          </svg>
+          <h3>Fotosein</h3>
+          <p>Kujundatud taust, mille ees külalised pilti teevad: paneel, kangas, lilled, õhupallid või valgussilt.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#f3a6a6">
+            <path d="M74 132V70a46 46 0 0 1 92 0v62" fill="none" stroke="#e0a13a" stroke-width="7" />
+            <use href="#flowers" transform="translate(120 132) scale(.6)" />
+            <path d="M0 132h240v18H0z" fill="#fff" /><path d="M96 132h48l20 18H76z" fill="#a3264f" />
+            <g fill="none" stroke="#6b1236" stroke-width="5" stroke-linecap="round"><path d="M24 74v60M24 104h28v30M216 74v60M216 104h-28v30" /></g>
+          </svg>
+          <h3>Tseremooniaala</h3>
+          <p>Koht tõotuste või kõnede jaoks: kaar või taustasein, vahekäik ja istekohad külalistele.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#ffd36b">
+            <rect x="36" y="46" width="122" height="60" rx="16" fill="#a3264f" /><rect x="24" y="72" width="30" height="50" rx="12" fill="#6b1236" /><rect x="140" y="72" width="30" height="50" rx="12" fill="#6b1236" />
+            <rect x="50" y="84" width="94" height="32" rx="8" fill="#c8406c" />
+            <path d="M184 96h42M205 96v36M192 134h26" stroke="#3a0d22" stroke-width="6" stroke-linecap="round" />
+            <path d="M34 122v14M160 122v14" stroke="#3a0d22" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <h3>Peomööbel</h3>
+          <p>Lauad, toolid, diivanid, baariletid ja postamendid. Mööbel määrab, kuidas külalised ruumis liiguvad.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 240 150" aria-hidden="true" style="background:#3a0d22">
+            <path d="M0 22Q120 96 240 22" fill="none" stroke="#ffd9c7" stroke-width="2.5" />
+            {[0.1, 0.26, 0.42, 0.58, 0.74, 0.9].map((t) => (
+              <g transform={`translate(${t * 240} ${22 + 148 * t * (1 - t)})`}>
+                <circle cy="18" r="24" fill="#ffd36b" opacity=".18" /><circle cy="18" r="11" fill="#ffd36b" /><path d="M-5 0H5v9H-5z" fill="#e0a13a" />
+              </g>
+            ))}
+          </svg>
+          <h3>Valgus ja aksessuaarid</h3>
+          <p>Lambid, valgusketid, vaibad, vaasid, sildid ja taimed, mis viivad üldmulje lõpuni.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sundmused" class="band events">
+      <h2>Iga sündmus vajab oma dekoori</h2>
+      <dl>
+        {events.map((e) => <div><dt>{e.name}</dt><dd>{e.text}</dd></div>)}
+      </dl>
+    </section>
+
+    <section id="rent" class="band rent">
+      <h2>Rentida, osta või tellida?</h2>
+      <div>
+        <p>Osta tasub seda, mis kulub peol ära: küünlad, salvrätikud, õhupallid ja lõikelilled. Mööblit, nõusid, laudlinu ja suuri dekoratsioone läheb enamasti vaja vaid üheks õhtuks, seega on <a href="https://www.different.ee/peoinventari-rent/">peoinventari rent</a> tavaliselt mõistlikum kui ostmine ja hoiustamine.</p>
+        <p>Kui soovid, et keegi mõtleks terviku läbi ja paneks kõik ka paika, telli <a href="https://www.different.ee/peokujundusteenus/">peokujundusteenus</a>. Kujundajale on abiks teada kuupäeva, ruumi mõõte, külaliste arvu, eelarvet ja paari pilti, mis sulle meeldivad.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <p>Peodekoor.ee on infoleht. Me ise peokaunistusi ei müü ega peokujundust ei paku.</p>
+    <p class="small">Veebilehte haldab <a href="https://hornet.ee/">Hornet.ee</a></p>
+  </footer>
+</Base>

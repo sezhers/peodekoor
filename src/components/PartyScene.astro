@@ -1,0 +1,83 @@
+---
+// Õhupallivanik arvutatakse ehituse ajal; kindel seeme hoiab pildi alati samasugusena.
+let seed = 23;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const colors = ['#ffffff', '#ff7a45', '#f3a6a6', '#ffd9c7', '#a3264f', '#ffffff', '#ffb37a'];
+
+// Vanik jookseb tausta vasakust servast üle kaare tipu
+const at = (t: number) => {
+  if (t < 0.4) return [135, 610 - (t / 0.4) * 260];
+  const a = Math.PI - ((t - 0.4) / 0.6) * Math.PI * 0.68;
+  return [380 + 245 * Math.cos(a), 350 - 245 * Math.sin(a)];
+};
+const balloon = (t: number, spread: number, r: number, i: number) => {
+  const [x, y] = at(t);
+  return { x: x + (rnd() - 0.5) * spread, y: y + (rnd() - 0.5) * spread * 0.7, r, c: colors[i % colors.length] };
+};
+const balloons = [
+  ...Array.from({ length: 19 }, (_, i) => balloon(i / 18, 40, 54 - i * 1.3 + rnd() * 12, i)),
+  ...Array.from({ length: 20 }, (_, i) => balloon((i + 0.5) / 20, 104, 12 + rnd() * 11, i * 3 + 1)),
+];
+const lamps = [{ x: 330, y: 215 }, { x: 430, y: 265 }, { x: 530, y: 225 }];
+const places = [215, 330, 445, 560];
+---
+
+<svg viewBox="20 20 720 740" role="img" aria-label="Peoks kaetud laud küünalde, lillede ja pokaalidega, taga kaarjas taustasein õhupallivanikuga">
+  <defs>
+    <g id="balloon">
+      <circle r="50" fill="currentColor" />
+      <path d="M-30 40A50 50 0 0 0 40-30A62 62 0 0 1-30 40Z" fill="#3a0d22" opacity=".13" />
+      <ellipse cx="-19" cy="-23" rx="8" ry="13" transform="rotate(38 -19 -23)" fill="#fff" opacity=".65" />
+    </g>
+    <g id="glass">
+      <path d="M-13-62h26q4 34-13 36q-17-2-13-36z" fill="#fff" opacity=".85" />
+      <path d="M-13-48h26q-1 20-13 22q-12-2-13-22z" fill="#ffb37a" />
+      <path d="M0-27v25M-11-1h22" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g id="candle">
+      <path d="M0-176q12 17 0 26q-12-9 0-26z" fill="#ffd36b" />
+      <path d="M-5-148H5v72H-5z" fill="#fff" />
+      <path d="M-11-78h22l-7 12v54l14 12h-36l14-12v-54z" fill="#e0a13a" />
+      <path d="M1-78h10l-7 12v54l14 12H1z" fill="#b87a1f" />
+    </g>
+    <g id="flowers">
+      <g fill="#3f7a55"><ellipse cx="-44" cy="-86" rx="30" ry="10" transform="rotate(28 -44 -86)" /><ellipse cx="46" cy="-90" rx="30" ry="10" transform="rotate(-30 46 -90)" /><ellipse cx="6" cy="-136" rx="26" ry="9" transform="rotate(-80 6 -136)" /></g>
+      <path d="M-20-62h40l-8 62h-24z" fill="#fff" /><path d="M6-62h14l-8 62H4z" fill="#e5cfd2" />
+      <g><circle cx="-26" cy="-80" r="22" fill="#ff7a45" /><circle cx="26" cy="-82" r="23" fill="#ffd9c7" /><circle cx="0" cy="-106" r="24" fill="#f3a6a6" /><circle cx="2" cy="-74" r="19" fill="#fff" /></g>
+      <g fill="#a3264f"><circle cx="-26" cy="-80" r="7" /><circle cx="26" cy="-82" r="7" /><circle cx="0" cy="-106" r="8" /><circle cx="2" cy="-74" r="6" /></g>
+    </g>
+  </defs>
+
+  <ellipse cx="380" cy="742" rx="345" ry="16" fill="#dc9690" opacity=".6" />
+  <path d="M130 740V350a250 250 0 0 1 500 0v390z" fill="#6b1236" />
+  <path d="M580 740V350A250 250 0 0 0 440 125 250 250 0 0 1 630 350v390z" fill="#520a28" />
+
+  {lamps.map((l) => (
+    <>
+      <path d={`M${l.x} ${l.y}V${350 - Math.sqrt(250 ** 2 - (l.x - 380) ** 2)}`} stroke="#ffd9c7" stroke-width="2.5" />
+      <circle cx={l.x} cy={l.y + 22} r="46" fill="#ffd36b" opacity=".16" />
+      <circle cx={l.x} cy={l.y + 22} r="21" fill="#ffd36b" />
+      <path d={`M${l.x - 9} ${l.y - 4}h18v9h-18z`} fill="#e0a13a" />
+    </>
+  ))}
+
+  {balloons.map((b) => (
+    <use href="#balloon" color={b.c} transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) scale(${(b.r / 50).toFixed(2)})`} />
+  ))}
+
+  <use href="#candle" x="264" y="596" />
+  <use href="#candle" x="511" y="596" />
+  <use href="#flowers" transform="translate(388 596) scale(1.25)" />
+  {places.map((x) => (
+    <>
+      <use href="#glass" x={x + (x < 388 ? -34 : 34)} y="594" />
+      <ellipse cx={x} cy="592" rx="30" ry="5" fill="#e0a13a" />
+      <ellipse cx={x} cy="588" rx="23" ry="4" fill="#fff" />
+    </>
+  ))}
+  <rect x="92" y="594" width="576" height="16" rx="8" fill="#fff" />
+  <path d="M98 606h564l14 134H84z" fill="#fff" />
+  <path d="M98 606h564l1 12H97z" fill="#3a0d22" opacity=".1" />
+  <g fill="#f0dfe0"><path d="M170 618l-14 122h26zM300 618l-9 122h24zM452 618l-6 122h24zM590 618l-4 122h27z" /></g>
+  <path d="M338 606h100v88l-50 26-50-26z" fill="#ff7a45" /><path d="M338 606h100v12H338z" fill="#d9561f" />
+</svg>
